@@ -1,0 +1,26 @@
+{
+  "name": "@wonder/wondernest-worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsup --config tsup.config.ts",
+    "dev": "tsx watch src/bootstrap.ts",
+    "start": "node dist/bootstrap.cjs"
+  },
+  "dependencies": {
+    "@wonder/configuration": "workspace:*",
+    "@wonder/database": "workspace:*",
+    "@wonder/observability": "workspace:*",
+    "@wonder/transactional-outbox": "workspace:*",
+    "@wonder/clock": "workspace:*",
+    "@wonder/domain-hermes": "workspace:*",
+    "@wonder/domain-story-os": "workspace:*",
+    "@wonder/emergency-client": "workspace:*",
+    "@wonder/identifiers": "workspace:*",
+    "@wonder/identity-context": "workspace:*",
+    "@wonder/model-gateway": "workspace:*",
+    "@wonder/security-audit": "workspace:*",
+    "@wonder/result-types": "workspace:*"
+  }
+}

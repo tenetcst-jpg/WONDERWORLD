@@ -1,0 +1,50 @@
+{
+  "artifact": "Wonder World — Complete Non-3D Product",
+  "repositoryVersion": "0.18.0",
+  "createdAtUtc": "2026-08-18T00:00:00Z",
+  "status": "source-complete-release-candidate",
+  "base": "Wonder World Sprint 13 — Parent-Guided Learning Plans",
+  "publicProduct": "Wonder World",
+  "internalPlatform": "Wonder Engine",
+  "releasePassportIssued": false,
+  "liveCertificationGatesRemaining": 6,
+  "vpsAccessed": false,
+  "explicitlyDeferred": [
+    "Professor GLDS",
+    "GAW 3D World and every 3D image, element, scene or world"
+  ],
+  "implemented": [
+    "deterministic child-safe daily learning journey",
+    "persistent reusable story worlds and character continuity",
+    "untimed math games, printable answer-redacted worksheets and private capture",
+    "real-world missions and non-diagnostic parent insights",
+    "responsive, reduced-motion, high-contrast and print-ready product surfaces",
+    "parent-controlled School Bridge",
+    "explainable non-3D CIOS activity selection",
+    "forced tenant isolation, append-only evidence and explicit parent approval",
+    "final non-3D architecture, integration, security and certification contracts"
+  ],
+  "validatedEvidence": {
+    "architectureSourceFiles": 169,
+    "unitTestsPassed": 48,
+    "integrationTestsPassed": 22,
+    "integrationTestsSkippedForLiveDatabase": 2,
+    "securityTestsPassed": 22,
+    "securityTestsSkippedForLiveDatabase": 3,
+    "workspaceBuildsPassed": 46,
+    "staticCandidateChecksPassed": 52,
+    "candidateCertificationExecuted": true,
+    "candidateCertificationOutcome": "rejected_pending_six_live_gates"
+  },
+  "primaryFinalFiles": [
+    "docs/NON_3D_FEATURE_COMPLETION_MATRIX.md",
+    "docs/FINAL_NON_3D_RELEASE.md",
+    "codex/locks/WE-FINAL-NON-3D-PRODUCT-v1.0.lock.md",
+    "domains/learning-experience/src/index.ts",
+    "domains/school-bridge/src/index.ts",
+    "domains/cios/src/index.ts",
+    "packages/database/src/migrations/0040_final_non_3d_product.sql",
+    "packages/database/src/migrations/0041_final_non_3d_rls.sql",
+    "packages/database/src/migrations/0042_final_non_3d_integrity.sql"
+  ]
+}

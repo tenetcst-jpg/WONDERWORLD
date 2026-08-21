@@ -1,0 +1,22 @@
+{
+  "name": "@wonder/emergency-client",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsup src/index.ts --format esm --clean"
+  },
+  "dependencies": {
+    "@wonder/contracts": "workspace:*",
+    "@wonder/identity-context": "workspace:*",
+    "@wonder/result-types": "workspace:*"
+  }
+}

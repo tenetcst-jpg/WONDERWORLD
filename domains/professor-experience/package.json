@@ -1,0 +1,16 @@
+{
+  "name": "@wonder/domain-professor-experience",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./src/index.ts",
+  "exports": {".": {"types": "./src/index.ts", "default": "./dist/index.js"}},
+  "scripts": {
+    "build": "tsup src/index.ts --format esm --clean",
+    "test": "vitest run src/professor-experience.test.ts"
+  },
+  "dependencies": {
+    "@wonder/domain-math-teaching": "workspace:*"
+  }
+}

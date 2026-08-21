@@ -1,0 +1,10 @@
+{
+  "name": "@wonder/wondernest-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node ../../infrastructure/scripts/serve-static-web.mjs",
+    "build": "node ../../infrastructure/scripts/build-static-web.mjs"
+  }
+}

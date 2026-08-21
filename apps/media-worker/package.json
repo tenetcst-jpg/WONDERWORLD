@@ -1,0 +1,24 @@
+{
+  "name": "@wonder/media-worker",
+  "version": "0.8.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/bootstrap.ts",
+    "build": "tsup --config tsup.config.ts",
+    "start": "node dist/bootstrap.cjs"
+  },
+  "dependencies": {
+    "@wonder/clock": "workspace:*",
+    "@wonder/configuration": "workspace:*",
+    "@wonder/database": "workspace:*",
+    "@wonder/domain-story-media": "workspace:*",
+    "@wonder/emergency-client": "workspace:*",
+    "@wonder/identifiers": "workspace:*",
+    "@wonder/identity-context": "workspace:*",
+    "@wonder/media-gateway": "workspace:*",
+    "@wonder/object-storage": "workspace:*",
+    "@wonder/observability": "workspace:*",
+    "@wonder/security-audit": "workspace:*"
+  }
+}

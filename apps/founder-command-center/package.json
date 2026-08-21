@@ -1,0 +1,10 @@
+{
+  "name": "@wonder/founder-command-center",
+  "version": "0.8.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node ../../infrastructure/scripts/serve-static-web.mjs founder-command-center",
+    "build": "node ../../infrastructure/scripts/build-static-web.mjs founder-command-center"
+  }
+}

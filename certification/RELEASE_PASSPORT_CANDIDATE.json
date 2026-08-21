@@ -1,0 +1,36 @@
+{
+  "passportId": "WE-WONDER-WORLD-CANDIDATE-0.18.0",
+  "componentId": "wonder-world-complete-non-3d-product",
+  "componentVersion": "0.18.0",
+  "status": "source_complete_candidate_passport_withheld",
+  "certificationClass": "C4",
+  "requiredCandidateCommand": "pnpm certify:candidate",
+  "requiredReleaseCommand": "pnpm certify:release",
+  "productionActivationAllowed": false,
+  "implementedCandidateScopes": [
+    "Story Golden Slice Sprints 1-8",
+    "Deterministic and Adaptive Mathematics Sprints 9-11",
+    "Professor Experience and Obsidian HoloSlate Sprint 11.1",
+    "Wonder World Family Foundation Sprint 12",
+    "Parent-Guided Learning Plans Sprint 13",
+    "Daily Learning Journey Sprint 14",
+    "Reusable Story Worlds Sprint 15",
+    "Math Games, Worksheets and Capture Sprint 16",
+    "Parent Insights, Accessibility and Resilience Sprint 17",
+    "School Bridge and Non-3D CIOS Sprint 18"
+  ],
+  "explicitlyDeferred": [
+    "Professor GLDS",
+    "GAW 3D World",
+    "all 3D images, elements, scenes and worlds"
+  ],
+  "hardRuntimeEvidenceRequired": [
+    "DB-RLS-LIVE",
+    "TOGETHER-LIVE",
+    "CHAOS-LIVE",
+    "BACKUP-RESTORE-LIVE",
+    "EMERGENCY-DRILL-LIVE",
+    "A11Y-BROWSER-LIVE"
+  ],
+  "reason": "All requested non-3D source is complete and locally verified. Live PostgreSQL RLS, provider, chaos, accessibility, backup restoration and emergency-drill evidence must pass before a signed Release Passport is issued."
+}

@@ -1,0 +1,1 @@
+import {migrate} from './migrations.js';const u=process.env.WONDER_DATABASE_URL;if(!u)throw new Error('WONDER_DATABASE_URL required');await migrate(u);

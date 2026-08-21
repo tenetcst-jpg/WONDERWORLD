@@ -1,0 +1,18 @@
+{
+  "scenarioId": "WE-CERT-MATH-KERNEL-1.0",
+  "classification": "C1-child-deterministic",
+  "requiredGates": [
+    "exact-rational-arithmetic",
+    "deterministic-replay",
+    "canonical-answer-verification",
+    "no-duplicate-problems",
+    "age-band-enforcement",
+    "unit-dimension-enforcement",
+    "public-answer-redaction",
+    "cross-tenant-rls-live",
+    "append-only-answer-evidence",
+    "offline-no-provider-operation"
+  ],
+  "releaseState": "candidate",
+  "notes": "Live PostgreSQL RLS evidence is required before private-alpha release."
+}

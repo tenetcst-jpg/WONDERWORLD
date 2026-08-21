@@ -1,0 +1,13 @@
+{
+  "status": "pass",
+  "deterministic": true,
+  "selectedObject": "fraction_splitter",
+  "gesture": "point",
+  "finalViseme": "rest",
+  "correctnessPolicy": "verified_blueprint_only",
+  "dualEmitters": [
+    "left",
+    "right"
+  ],
+  "prohibitedFixedLabels": true
+}

@@ -1,0 +1,73 @@
+name: CI
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      release_certification:
+        description: Require all live Release Passport evidence
+        type: boolean
+        default: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17.6-alpine
+        env:
+          POSTGRES_DB: wonder_test
+          POSTGRES_USER: wonder
+          POSTGRES_PASSWORD: development-only
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U wonder -d wonder_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+      redis:
+        image: redis:8.2-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.13.1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm dev:keys
+      - name: Static quality and architecture
+        run: pnpm lint && pnpm typecheck && pnpm architecture:check && node tests/architecture/sprint8.architecture.test.mjs && node tests/architecture/sprint9.architecture.test.mjs && pnpm test
+      - name: Database migrations
+        run: pnpm db:migrate
+        env:
+          WONDER_DATABASE_URL: postgresql://wonder:development-only@localhost:5432/wonder_test
+      - name: PostgreSQL integration and tenant security
+        run: pnpm test:integration && pnpm test:security
+        env:
+          TEST_DATABASE_URL: postgresql://wonder:development-only@localhost:5432/wonder_test
+          WONDER_TEST_DATABASE_URL: postgresql://wonder:development-only@localhost:5432/wonder_test
+          WONDER_EMERGENCY_ENDPOINT: http://localhost:4100
+      - run: pnpm build
+      - name: Candidate certification report
+        run: pnpm certify:candidate
+      - name: Release certification gate
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.release_certification }}
+        run: pnpm certify:release
+        env:
+          WONDER_CERT_RUNTIME_EVIDENCE: DB-RLS-LIVE,CHAOS-LIVE
+      - name: Upload candidate certification report
+        uses: actions/upload-artifact@v4
+        with:
+          name: sprint9-certification-report
+          path: certification/REPORT.json

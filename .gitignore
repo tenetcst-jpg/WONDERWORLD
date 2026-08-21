@@ -1,0 +1,15 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+!.env.test.example
+.local/
+*.log
+.turbo/
+.DS_Store
+
+# macOS AppleDouble metadata
+._*
+**/._*

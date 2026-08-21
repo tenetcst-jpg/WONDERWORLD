@@ -1,0 +1,279 @@
+{
+  "mode": "static-candidate-validation",
+  "componentVersion": "0.18.0",
+  "generatedAt": "2026-08-19T12:52:53.230Z",
+  "staticChecksPassed": true,
+  "checks": [
+    {
+      "name": "required-files",
+      "passed": true,
+      "detail": "Required Sprint 5–18 non-3D files present: 46/46."
+    },
+    {
+      "name": "migration-sequence",
+      "passed": true,
+      "detail": "Migration order: 0001_schemas.sql, 0002_users.sql, 0003_families.sql, 0004_audit.sql, 0005_reliability.sql, 0006_rls.sql, 0007_identity_auth.sql, 0008_children.sql, 0009_consent_policy.sql, 0010_sprint2_rls.sql, 0011_identity_family_projection.sql, 0012_password_recovery.sql, 0013_auth_rate_limits.sql, 0014_hermes_runtime.sql, 0015_hermes_rls.sql, 0016_story_os.sql, 0017_story_os_rls.sql, 0018_story_dictionary_annotations.sql, 0019_reading_experience.sql, 0020_reading_experience_rls.sql, 0021_story_media.sql, 0022_story_media_rls.sql, 0023_founder_operations.sql, 0024_founder_operations_rls.sql, 0025_outbox_routing.sql, 0026_sprint8_integrity.sql, 0027_math_kernel.sql, 0028_math_kernel_rls.sql, 0029_math_kernel_integrity.sql, 0030_math_adaptation.sql, 0031_math_adaptation_rls.sql, 0032_math_adaptation_integrity.sql, 0033_math_teaching.sql, 0034_math_teaching_rls.sql, 0035_math_teaching_integrity.sql, 0036_sprint12_candidate_source_amendment.sql, 0037_parent_learning_plans.sql, 0038_parent_learning_plans_rls.sql, 0039_parent_learning_plans_integrity.sql, 0040_final_non_3d_product.sql, 0041_final_non_3d_rls.sql, 0042_final_non_3d_integrity.sql"
+    },
+    {
+      "name": "migration-count",
+      "passed": true,
+      "detail": "Expected 42 migrations, found 42."
+    },
+    {
+      "name": "sprint8-rls",
+      "passed": true,
+      "detail": "Reading, media, data-control, mathematics, parent plan, journey, School Bridge and CIOS tables must force tenant RLS."
+    },
+    {
+      "name": "dictionary-core-count",
+      "passed": true,
+      "detail": "Expected at least 140 original entries; found 145."
+    },
+    {
+      "name": "dictionary-version",
+      "passed": true,
+      "detail": "English dictionary version must be 0.8.0-core."
+    },
+    {
+      "name": "api-route:/dictionary/:annotationId",
+      "passed": true,
+      "detail": "API route /dictionary/:annotationId present=true."
+    },
+    {
+      "name": "api-route:/media-status",
+      "passed": true,
+      "detail": "API route /media-status present=true."
+    },
+    {
+      "name": "api-route:/data-workflows/:workflowId/artifact",
+      "passed": true,
+      "detail": "API route /data-workflows/:workflowId/artifact present=true."
+    },
+    {
+      "name": "api-route:/founder/emergency/commands",
+      "passed": true,
+      "detail": "API route /founder/emergency/commands present=true."
+    },
+    {
+      "name": "api-route:/math/problem-sets",
+      "passed": true,
+      "detail": "API route /math/problem-sets present=true."
+    },
+    {
+      "name": "api-route:/problems/:problemId/check",
+      "passed": true,
+      "detail": "API route /problems/:problemId/check present=true."
+    },
+    {
+      "name": "api-route:/math/adaptation/next",
+      "passed": true,
+      "detail": "API route /math/adaptation/next present=true."
+    },
+    {
+      "name": "api-route:/math/adaptation/profile",
+      "passed": true,
+      "detail": "API route /math/adaptation/profile present=true."
+    },
+    {
+      "name": "api-route:/math/adaptation/evidence",
+      "passed": true,
+      "detail": "API route /math/adaptation/evidence present=true."
+    },
+    {
+      "name": "api-route:/math/adaptation/reset",
+      "passed": true,
+      "detail": "API route /math/adaptation/reset present=true."
+    },
+    {
+      "name": "api-route:/learning-plan",
+      "passed": true,
+      "detail": "API route /learning-plan present=true."
+    },
+    {
+      "name": "api-route:/learning-plans",
+      "passed": true,
+      "detail": "API route /learning-plans present=true."
+    },
+    {
+      "name": "api-route:/revision",
+      "passed": true,
+      "detail": "API route /revision present=true."
+    },
+    {
+      "name": "api-route:/approve",
+      "passed": true,
+      "detail": "API route /approve present=true."
+    },
+    {
+      "name": "api-route:/journey/:date",
+      "passed": true,
+      "detail": "API route /journey/:date present=true."
+    },
+    {
+      "name": "api-route:/story-worlds",
+      "passed": true,
+      "detail": "API route /story-worlds present=true."
+    },
+    {
+      "name": "api-route:/math/worksheets",
+      "passed": true,
+      "detail": "API route /math/worksheets present=true."
+    },
+    {
+      "name": "api-route:/math/games",
+      "passed": true,
+      "detail": "API route /math/games present=true."
+    },
+    {
+      "name": "api-route:/parent-insights",
+      "passed": true,
+      "detail": "API route /parent-insights present=true."
+    },
+    {
+      "name": "api-route:/school-bridge",
+      "passed": true,
+      "detail": "API route /school-bridge present=true."
+    },
+    {
+      "name": "api-route:/cios/decision",
+      "passed": true,
+      "detail": "API route /cios/decision present=true."
+    },
+    {
+      "name": "media-policy",
+      "passed": true,
+      "detail": "Media creation must use a dedicated policy action."
+    },
+    {
+      "name": "private-export",
+      "passed": true,
+      "detail": "Export artifact must be private and no-store."
+    },
+    {
+      "name": "math-no-external-ai",
+      "passed": true,
+      "detail": "Deterministic mathematics must not import the model gateway."
+    },
+    {
+      "name": "math-no-random",
+      "passed": true,
+      "detail": "Mathematics generation must use the seeded generator."
+    },
+    {
+      "name": "math-concept-count",
+      "passed": true,
+      "detail": "Expected 25 canonical Sprint 9 mathematics concepts."
+    },
+    {
+      "name": "math-public-answer-redaction",
+      "passed": true,
+      "detail": "Mathematics must expose a public projection that strips answer specifications."
+    },
+    {
+      "name": "adaptive-no-external-ai",
+      "passed": true,
+      "detail": "Routine adaptive mathematics must not import the model gateway."
+    },
+    {
+      "name": "adaptive-lucky-guess-protection",
+      "passed": true,
+      "detail": "A single correct answer must not become mastery."
+    },
+    {
+      "name": "adaptive-explainable-selection",
+      "passed": true,
+      "detail": "Next-practice decisions must carry reasons and evidence references."
+    },
+    {
+      "name": "adaptive-private-profile",
+      "passed": true,
+      "detail": "Full Mathematical DNA profile must require an adult family session."
+    },
+    {
+      "name": "plan-no-external-ai",
+      "passed": true,
+      "detail": "Parent learning plans must compile deterministically without external AI."
+    },
+    {
+      "name": "plan-explicit-approval",
+      "passed": true,
+      "detail": "Only explicit parent approval may activate and publish plan preferences."
+    },
+    {
+      "name": "plan-approved-immutable",
+      "passed": true,
+      "detail": "Approved plan content must be immutable."
+    },
+    {
+      "name": "daily-journey-pressure-free",
+      "passed": true,
+      "detail": "Daily journeys must remain pressure-free and stoppable."
+    },
+    {
+      "name": "worksheet-answer-redaction",
+      "passed": true,
+      "detail": "Worksheet and game compilers must consume only the answer-redacted Math Kernel projection."
+    },
+    {
+      "name": "school-parent-approval",
+      "passed": true,
+      "detail": "School Bridge activation must require explicit parent approval evidence."
+    },
+    {
+      "name": "capture-parent-confirmation",
+      "passed": true,
+      "detail": "Captured worksheet interpretation must require parent confirmation."
+    },
+    {
+      "name": "cios-no-engagement-maximization",
+      "passed": true,
+      "detail": "CIOS may not optimize addictive engagement."
+    },
+    {
+      "name": "offline-story-reopen",
+      "passed": true,
+      "detail": "Reader must reopen a cached offline manifest when the primary story API is unavailable."
+    },
+    {
+      "name": "offline-progress-local",
+      "passed": true,
+      "detail": "Offline reading progress and reconnectable events must remain device-scoped."
+    },
+    {
+      "name": "offline-cache-version",
+      "passed": true,
+      "detail": "Service-worker caches must use the Sprint 12 Wonder World version."
+    },
+    {
+      "name": "offline-media-cache",
+      "passed": true,
+      "detail": "Saving a story must also cache authorized same-origin media when available."
+    },
+    {
+      "name": "three-d-deferred",
+      "passed": true,
+      "detail": "No deferred 3D engine may enter the final non-3D build."
+    },
+    {
+      "name": "secret-scan",
+      "passed": true,
+      "detail": "Secret-pattern hits outside approved placeholders: 0."
+    },
+    {
+      "name": "live-gates-preserved",
+      "passed": true,
+      "detail": "Expected six hard live blockers; found 6."
+    }
+  ],
+  "liveCertificationBlockers": [
+    "DB-RLS-LIVE",
+    "TOGETHER-LIVE",
+    "CHAOS-LIVE",
+    "BACKUP-RESTORE-LIVE",
+    "EMERGENCY-DRILL-LIVE",
+    "A11Y-BROWSER-LIVE"
+  ],
+  "releasePassportIssued": false,
+  "evidenceHash": "e026ef955e9aee40f94f756f4a7d92ea3967742ff4bf952b62c735570c252b60",
+  "failures": []
+}

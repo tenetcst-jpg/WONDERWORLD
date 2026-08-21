@@ -1,0 +1,9 @@
+packages:
+  - apps/*
+  - domains/*
+  - packages/*
+allowBuilds:
+  esbuild: true
+  msgpackr-extract: true
+verifyDepsBeforeRun: false
+minimumReleaseAge: 0

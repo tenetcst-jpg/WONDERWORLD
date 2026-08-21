@@ -1,0 +1,204 @@
+name: wonder-world
+
+x-app-environment: &app-environment
+  env_file:
+    - .env.deploy
+  restart: unless-stopped
+  networks:
+    - wonder_internal
+
+services:
+  postgres:
+    image: postgres:17.6-alpine
+    env_file:
+      - .env.deploy
+    environment:
+      POSTGRES_DB: wonder
+      POSTGRES_USER: wonder
+      POSTGRES_PASSWORD: ${WONDER_POSTGRES_PASSWORD:?set in .env.deploy}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U wonder -d wonder"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+    volumes:
+      - wonder_postgres:/var/lib/postgresql/data
+    networks:
+      - wonder_internal
+
+  redis:
+    image: redis:8.2-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+    volumes:
+      - wonder_redis:/data
+    networks:
+      - wonder_internal
+
+  runtime-init:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/emergency.Dockerfile
+    user: "0:0"
+    restart: "no"
+    command:
+      - node
+      - -e
+      - |
+        const { existsSync, mkdirSync, writeFileSync, chownSync, chmodSync } = require('node:fs');
+        const { generateKeyPairSync, randomBytes } = require('node:crypto');
+        mkdirSync('/keys', { recursive: true });
+        mkdirSync('/emergency-data', { recursive: true });
+        mkdirSync('/media', { recursive: true });
+        if (!existsSync('/keys/private.pem')) {
+          const pair = generateKeyPairSync('ed25519');
+          writeFileSync('/keys/private.pem', pair.privateKey.export({ type: 'pkcs8', format: 'pem' }));
+          writeFileSync('/keys/public.pem', pair.publicKey.export({ type: 'spki', format: 'pem' }));
+          writeFileSync('/keys/operator-token', randomBytes(32).toString('hex'));
+        }
+        for (const file of ['/keys/private.pem', '/keys/public.pem', '/keys/operator-token']) {
+          chownSync(file, 100, 101);
+          chmodSync(file, file.endsWith('public.pem') ? 0o644 : 0o600);
+        }
+        for (const directory of ['/emergency-data', '/media']) chownSync(directory, 100, 101);
+    volumes:
+      - wonder_emergency_keys:/keys
+      - wonder_emergency:/emergency-data
+      - wonder_media:/media
+    networks:
+      - wonder_internal
+
+  emergency-control:
+    <<: *app-environment
+    build:
+      context: .
+      dockerfile: infrastructure/docker/emergency.Dockerfile
+    environment:
+      PORT: 4100
+      HOST: 0.0.0.0
+      EMERGENCY_PRIVATE_KEY_PATH: /run/keys/private.pem
+      EMERGENCY_OPERATOR_TOKEN_PATH: /run/keys/operator-token
+      EMERGENCY_STATE_PATH: /data/state.json
+      EMERGENCY_AUDIT_PATH: /data/audit.jsonl
+    depends_on:
+      runtime-init:
+        condition: service_completed_successfully
+    volumes:
+      - wonder_emergency_keys:/run/keys:ro
+      - wonder_emergency:/data
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:4100/health/ready"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  migrate:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/migrate.Dockerfile
+    env_file:
+      - .env.deploy
+    environment:
+      WONDER_DATABASE_URL: ${WONDER_DATABASE_ADMIN_URL:?set in .env.deploy}
+    restart: "no"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - wonder_internal
+
+  database-access:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/migrate.Dockerfile
+    env_file:
+      - .env.deploy
+    command: ["node", "infrastructure/scripts/configure-database-access.mjs"]
+    restart: "no"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    networks:
+      - wonder_internal
+
+  api:
+    <<: *app-environment
+    build:
+      context: .
+      dockerfile: infrastructure/docker/api.Dockerfile
+    depends_on:
+      database-access:
+        condition: service_completed_successfully
+      emergency-control:
+        condition: service_healthy
+    volumes:
+      - wonder_emergency_keys:/run/wonder-emergency:ro
+      - wonder_media:/data/media
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:4000/health/ready"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+
+  worker:
+    <<: *app-environment
+    build:
+      context: .
+      dockerfile: infrastructure/docker/worker.Dockerfile
+    depends_on:
+      database-access:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+      emergency-control:
+        condition: service_healthy
+    volumes:
+      - wonder_emergency_keys:/run/wonder-emergency:ro
+
+  media-worker:
+    <<: *app-environment
+    build:
+      context: .
+      dockerfile: infrastructure/docker/media-worker.Dockerfile
+    depends_on:
+      database-access:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+      emergency-control:
+        condition: service_healthy
+    volumes:
+      - wonder_emergency_keys:/run/wonder-emergency:ro
+      - wonder_media:/data/media
+
+  web:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/web.Dockerfile
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${WONDER_BIND_PORT:-18080}:80"
+    networks:
+      - wonder_internal
+      - wonder_ingress
+
+networks:
+  wonder_internal:
+    internal: true
+  wonder_ingress: {}
+
+volumes:
+  wonder_postgres: {}
+  wonder_redis: {}
+  wonder_emergency_keys: {}
+  wonder_emergency: {}
+  wonder_media: {}

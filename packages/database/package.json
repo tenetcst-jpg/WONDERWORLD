@@ -1,0 +1,29 @@
+{
+  "name": "@wonder/database",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsup src/index.ts --format esm --clean",
+    "db:migrate": "tsx src/migrate.ts",
+    "db:status": "tsx src/status.ts"
+  },
+  "dependencies": {
+    "@wonder/identity-context": "workspace:*",
+    "@wonder/event-contracts": "workspace:*",
+    "@wonder/result-types": "workspace:*",
+    "drizzle-orm": "0.45.2",
+    "pg": "8.22.0"
+  },
+  "devDependencies": {
+    "@types/pg": "8.15.6"
+  }
+}

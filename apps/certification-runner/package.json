@@ -1,0 +1,13 @@
+{
+  "name": "@wonder/certification-runner",
+  "version": "0.8.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsup src/index.ts --format esm --clean",
+    "certify": "node --import tsx src/index.ts"
+  },
+  "dependencies": {
+    "@wonder/certification": "workspace:*"
+  }
+}

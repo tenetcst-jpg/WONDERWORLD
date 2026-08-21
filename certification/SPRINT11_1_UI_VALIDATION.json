@@ -1,0 +1,13 @@
+{
+  "status": "pass",
+  "initialScene": "A counter constellation",
+  "initialObject": "Number Gears",
+  "changedScene": "A number-line journey",
+  "changedObject": "Measure Beam",
+  "representationChanged": true,
+  "whiteboardEmptyOverlayHidden": true,
+  "fullscreenActivated": true,
+  "professorBubbleExpandedInFullscreen": true,
+  "hintDialogueState": "HINTING",
+  "browserErrors": []
+}

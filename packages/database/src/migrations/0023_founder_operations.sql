@@ -1,0 +1,5 @@
+CREATE TABLE operations.data_workflows(
+ id text PRIMARY KEY,tenant_id text NOT NULL,type text NOT NULL CHECK(type IN('family_export','child_deletion')),subject_id text NOT NULL,status text NOT NULL CHECK(status IN('requested','processing','completed','failed','cancelled')),current_step text NOT NULL,completed_steps jsonb NOT NULL DEFAULT '[]'::jsonb,failure_reason_codes jsonb NOT NULL DEFAULT '[]'::jsonb,requested_by_actor_id text NOT NULL,artifact_url text,artifact_checksum text,created_at timestamptz NOT NULL DEFAULT now(),completed_at timestamptz,updated_at timestamptz NOT NULL DEFAULT now());
+CREATE INDEX operations_data_workflows_tenant_idx ON operations.data_workflows(tenant_id,status,created_at DESC);
+CREATE TABLE operations.provider_health(
+ provider_id text NOT NULL,capability_role text NOT NULL,status text NOT NULL,certification_passport_id text,latency_p95_ms integer,failure_rate numeric(7,6),cost_drift numeric(9,4),observed_at timestamptz NOT NULL DEFAULT now(),PRIMARY KEY(provider_id,capability_role));

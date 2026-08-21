@@ -1,0 +1,1 @@
+import pino,{type Logger} from 'pino';export type WonderLogger=Logger;export const createLogger=(service:string,level='info'):Logger=>pino({name:service,level,redact:{paths:['req.headers.authorization','req.headers.cookie','*.password','*.token','*.apiKey','*.prompt'],censor:'[REDACTED]'},base:{service}});

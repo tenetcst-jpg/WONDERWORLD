@@ -1,0 +1,156 @@
+services:
+  postgres:
+    image: postgres:17.6-alpine
+    environment:
+      POSTGRES_DB: wonder
+      POSTGRES_USER: wonder
+      POSTGRES_PASSWORD: development-only
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U wonder -d wonder"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    volumes:
+      - wonder_postgres:/var/lib/postgresql/data
+
+  redis:
+    image: redis:8.2-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    volumes:
+      - wonder_redis:/data
+
+  emergency-control:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/emergency.Dockerfile
+    environment:
+      PORT: 4100
+      HOST: 0.0.0.0
+      EMERGENCY_PRIVATE_KEY_PATH: /run/keys/private.pem
+      EMERGENCY_OPERATOR_TOKEN_PATH: /run/keys/operator-token
+      EMERGENCY_STATE_PATH: /data/state.json
+      EMERGENCY_AUDIT_PATH: /data/audit.jsonl
+    volumes:
+      - ./.local/emergency:/run/keys:ro
+      - wonder_emergency:/data
+    ports:
+      - "4100:4100"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:4100/health/ready"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  migrate:
+    image: node:22-alpine
+    working_dir: /app
+    command:
+      - sh
+      - -c
+      - corepack enable && pnpm install --frozen-lockfile && WONDER_DATABASE_URL=postgresql://wonder:development-only@postgres:5432/wonder pnpm db:migrate
+    volumes:
+      - ./:/app
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  api:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/api.Dockerfile
+    env_file: .env.example
+    environment:
+      WONDER_MEDIA_STORAGE_PATH: /data/media
+    volumes:
+      - ./.local/emergency/public.pem:/run/wonder-emergency/public.pem:ro
+      - ./.local/emergency/operator-token:/run/wonder-emergency/operator-token:ro
+      - wonder_media:/data/media
+    ports:
+      - "4000:4000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      emergency-control:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:4000/health/ready"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+
+  worker:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/worker.Dockerfile
+    env_file: .env.example
+    volumes:
+      - ./.local/emergency/public.pem:/run/wonder-emergency/public.pem:ro
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+      emergency-control:
+        condition: service_healthy
+
+  media-worker:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/media-worker.Dockerfile
+    env_file: .env.example
+    environment:
+      WONDER_MEDIA_STORAGE_PATH: /data/media
+    volumes:
+      - ./.local/emergency/public.pem:/run/wonder-emergency/public.pem:ro
+      - wonder_media:/data/media
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+      emergency-control:
+        condition: service_healthy
+
+  web:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/web.Dockerfile
+    ports:
+      - "8080:80"
+    depends_on:
+      api:
+        condition: service_healthy
+
+  founder-command-center:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/founder.Dockerfile
+    ports:
+      - "8081:80"
+    depends_on:
+      api:
+        condition: service_healthy
+
+  certification-runner:
+    profiles: ["certification"]
+    build:
+      context: .
+      dockerfile: infrastructure/docker/certification.Dockerfile
+    environment:
+      WONDER_REQUIRE_RELEASE_PASSPORT: "false"
+    volumes:
+      - ./:/app
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+volumes:
+  wonder_postgres: {}
+  wonder_redis: {}
+  wonder_emergency: {}
+  wonder_media: {}

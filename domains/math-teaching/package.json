@@ -1,0 +1,25 @@
+{
+  "name": "@wonder/domain-math-teaching",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./src/index.ts",
+  "exports": {".": {"types": "./src/index.ts", "default": "./dist/index.js"}},
+  "scripts": {
+    "build": "tsup src/index.ts --format esm --clean",
+    "test": "vitest run src/math-teaching.test.ts"
+  },
+  "dependencies": {
+    "@wonder/clock": "workspace:*",
+    "@wonder/contracts": "workspace:*",
+    "@wonder/database": "workspace:*",
+    "@wonder/domain-math-adaptation": "workspace:*",
+    "@wonder/domain-math-kernel": "workspace:*",
+    "@wonder/event-contracts": "workspace:*",
+    "@wonder/identifiers": "workspace:*",
+    "@wonder/identity-context": "workspace:*",
+    "@wonder/result-types": "workspace:*",
+    "@wonder/security-audit": "workspace:*"
+  }
+}

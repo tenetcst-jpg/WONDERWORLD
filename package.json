@@ -1,0 +1,58 @@
+{
+  "name": "wonder-engine",
+  "version": "0.18.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.13.1",
+  "engines": {
+    "node": ">=22",
+    "pnpm": ">=11"
+  },
+  "scripts": {
+    "dev": "turbo run dev --parallel",
+    "build": "turbo run build",
+    "typecheck": "tsc -p tsconfig.typecheck.json --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run --config vitest.config.ts",
+    "test:integration": "vitest run --config vitest.integration.config.ts",
+    "test:security": "vitest run --config vitest.security.config.ts",
+    "architecture:check": "node infrastructure/scripts/check-architecture.mjs",
+    "db:migrate": "pnpm --filter @wonder/database db:migrate",
+    "dev:keys": "node infrastructure/scripts/generate-dev-emergency-keys.mjs",
+    "local:up": "pnpm dev:keys && docker compose up -d --build",
+    "local:down": "docker compose down",
+    "verify": "pnpm lint && pnpm typecheck && pnpm architecture:check && node tests/architecture/sprint8.architecture.test.mjs && node tests/architecture/sprint9.architecture.test.mjs && node tests/architecture/sprint10.architecture.test.mjs && node tests/architecture/sprint11.architecture.test.mjs && node tests/architecture/sprint11.1.architecture.test.mjs && node tests/architecture/sprint12.architecture.test.mjs && node tests/architecture/sprint13.architecture.test.mjs && node tests/architecture/final-non-3d.architecture.test.mjs && pnpm test && pnpm test:integration && pnpm test:security && pnpm build && node infrastructure/scripts/validate-candidate.mjs && pnpm certify:candidate",
+    "certify:candidate": "pnpm --filter @wonder/certification-runner certify",
+    "certify:release": "WONDER_REQUIRE_RELEASE_PASSPORT=true pnpm --filter @wonder/certification-runner certify",
+    "architecture:sprint9": "node tests/architecture/sprint9.architecture.test.mjs",
+    "verify:math": "pnpm typecheck && pnpm architecture:check && pnpm architecture:sprint9 && pnpm test -- domains/math-kernel/src/math-kernel.test.ts && pnpm test:integration -- tests/integration/math-kernel.integration.test.ts && pnpm test:security -- tests/security/math-kernel-tenant.security.test.ts",
+    "architecture:sprint10": "node tests/architecture/sprint10.architecture.test.mjs",
+    "verify:math-adaptation": "pnpm typecheck && pnpm architecture:check && pnpm architecture:sprint10 && pnpm test -- domains/math-adaptation/src/math-adaptation.test.ts && pnpm test:integration -- tests/integration/math-adaptation.integration.test.ts && pnpm test:security -- tests/security/math-adaptation-tenant.security.test.ts",
+    "architecture:sprint11": "node tests/architecture/sprint11.architecture.test.mjs",
+    "verify:math-teaching": "pnpm typecheck && pnpm architecture:check && pnpm architecture:sprint11 && pnpm test -- domains/math-teaching/src/math-teaching.test.ts && pnpm test:integration -- tests/integration/math-teaching.integration.test.ts && pnpm test:security -- tests/security/math-teaching-tenant.security.test.ts",
+    "architecture:sprint11.1": "node tests/architecture/sprint11.1.architecture.test.mjs",
+    "architecture:sprint12": "node tests/architecture/sprint12.architecture.test.mjs",
+    "architecture:sprint13": "node tests/architecture/sprint13.architecture.test.mjs",
+    "architecture:final-non-3d": "node tests/architecture/final-non-3d.architecture.test.mjs",
+    "verify:professor-experience": "pnpm typecheck && pnpm architecture:check && pnpm architecture:sprint11 && pnpm architecture:sprint11.1 && pnpm test -- domains/math-teaching/src/math-teaching.test.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.1",
+    "@types/express": "5.0.6",
+    "@types/node": "22.19.21",
+    "@typescript-eslint/eslint-plugin": "8.64.0",
+    "@typescript-eslint/parser": "8.64.0",
+    "eslint": "9.39.1",
+    "globals": "16.5.0",
+    "tsup": "8.5.1",
+    "tsx": "4.23.1",
+    "typescript": "5.9.3",
+    "vitest": "4.1.10",
+    "turbo": "2.10.5"
+  },
+  "workspaces": [
+    "apps/*",
+    "domains/*",
+    "packages/*"
+  ]
+}

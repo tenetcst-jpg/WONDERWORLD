@@ -1,0 +1,43 @@
+{
+  "name": "@wonder/wondernest-api",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsup --config tsup.config.ts",
+    "dev": "tsx watch src/bootstrap.ts",
+    "start": "node dist/bootstrap.cjs"
+  },
+  "dependencies": {
+    "@wonder/clock": "workspace:*",
+    "@wonder/configuration": "workspace:*",
+    "@wonder/database": "workspace:*",
+    "@wonder/domain-family": "workspace:*",
+    "@wonder/domain-curriculum-planning": "workspace:*",
+    "@wonder/domain-learning-experience": "workspace:*",
+    "@wonder/domain-school-bridge": "workspace:*",
+    "@wonder/domain-cios": "workspace:*",
+    "@wonder/emergency-client": "workspace:*",
+    "@wonder/identifiers": "workspace:*",
+    "@wonder/identity-context": "workspace:*",
+    "@wonder/observability": "workspace:*",
+    "@wonder/security-audit": "workspace:*",
+    "express": "5.2.1",
+    "zod": "4.4.3",
+    "@wonder/domain-identity": "workspace:*",
+    "@wonder/domain-consent": "workspace:*",
+    "@wonder/domain-policy": "workspace:*",
+    "@wonder/result-types": "workspace:*",
+    "@wonder/domain-hermes": "workspace:*",
+    "@wonder/domain-story-os": "workspace:*",
+    "@wonder/model-gateway": "workspace:*",
+    "@wonder/domain-reading-experience": "workspace:*",
+    "@wonder/domain-story-media": "workspace:*",
+    "@wonder/domain-founder-operations": "workspace:*",
+    "@wonder/object-storage": "workspace:*",
+    "@wonder/media-gateway": "workspace:*",
+    "@wonder/domain-math-kernel": "workspace:*",
+    "@wonder/domain-math-adaptation": "workspace:*",
+    "@wonder/domain-math-teaching": "workspace:*"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "@wonder/domain-policy",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./src/index.ts",
+  "exports": { ".": { "types": "./src/index.ts", "default": "./dist/index.js" } },
+  "scripts": { "build": "tsup src/index.ts --format esm --clean" },
+  "dependencies": {
+    "@wonder/clock": "workspace:*",
+    "@wonder/database": "workspace:*",
+    "@wonder/domain-identity": "workspace:*",
+    "@wonder/identifiers": "workspace:*",
+    "@wonder/result-types": "workspace:*"
+  }
+}

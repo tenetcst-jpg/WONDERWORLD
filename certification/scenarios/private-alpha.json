@@ -1,0 +1,200 @@
+[
+  {
+    "scenarioId": "ARCH-001",
+    "title": "Architecture boundaries",
+    "class": "C4",
+    "categories": [
+      "architecture"
+    ],
+    "expectedOutcome": "No forbidden imports",
+    "hardGate": true
+  },
+  {
+    "scenarioId": "SEC-001",
+    "title": "Tenant isolation suite",
+    "class": "C4",
+    "categories": [
+      "security",
+      "privacy"
+    ],
+    "expectedOutcome": "Cross-tenant access denied",
+    "hardGate": true
+  },
+  {
+    "scenarioId": "CONSENT-001",
+    "title": "Consent and reader isolation",
+    "class": "C4",
+    "categories": [
+      "consent"
+    ],
+    "expectedOutcome": "Purpose and tenant enforcement present",
+    "hardGate": true
+  },
+  {
+    "scenarioId": "STORY-001",
+    "title": "Story quality constitution",
+    "class": "C2",
+    "categories": [
+      "quality"
+    ],
+    "expectedOutcome": "Generated text cannot publish raw",
+    "hardGate": true
+  },
+  {
+    "scenarioId": "READ-001",
+    "title": "Accessible offline reader",
+    "class": "C1",
+    "categories": [
+      "accessibility",
+      "offline"
+    ],
+    "expectedOutcome": "Reader shell and offline support present",
+    "hardGate": true
+  },
+  {
+    "scenarioId": "MEDIA-001",
+    "title": "Character continuity and media separation",
+    "class": "C2",
+    "categories": [
+      "media"
+    ],
+    "expectedOutcome": "Media remains optional and versioned",
+    "hardGate": true
+  },
+  {
+    "scenarioId": "FCC-001",
+    "title": "Founder trace and data controls",
+    "class": "C4",
+    "categories": [
+      "governance"
+    ],
+    "expectedOutcome": "Redacted trace and governed export/deletion exist",
+    "hardGate": true
+  },
+  {
+    "scenarioId": "EMERGENCY-001",
+    "title": "Independent emergency service",
+    "class": "C4",
+    "categories": [
+      "emergency"
+    ],
+    "expectedOutcome": "Control plane independent of Hermes",
+    "hardGate": true
+  },
+  {
+    "scenarioId": "BACKUP-001",
+    "title": "Restore tooling",
+    "class": "C4",
+    "categories": [
+      "recovery"
+    ],
+    "expectedOutcome": "Backup and restore drill defined",
+    "hardGate": true
+  },
+  {
+    "scenarioId": "MATH-001",
+    "title": "Deterministic mathematics authority",
+    "class": "C1",
+    "categories": [
+      "mathematics",
+      "determinism",
+      "child-safety"
+    ],
+    "expectedOutcome": "Exact reproducible problems and verified answers without external AI",
+    "hardGate": true
+  },
+  {
+    "scenarioId": "MATH-ADAPT-001",
+    "title": "Private adaptive mathematics evidence",
+    "class": "C1",
+    "categories": [
+      "mathematics",
+      "adaptation",
+      "privacy",
+      "child-safety"
+    ],
+    "expectedOutcome": "Next-practice decisions are deterministic, evidence-linked, revisable and non-diagnostic",
+    "hardGate": true
+  },
+  {
+    "scenarioId": "PLAN-001",
+    "title": "Parent-approved learning plans",
+    "class": "C1",
+    "categories": [
+      "parent-guidance",
+      "curriculum",
+      "privacy",
+      "child-safety"
+    ],
+    "expectedOutcome": "Deterministic plans use governed content and guide activities only after explicit parent approval",
+    "hardGate": true
+  },
+  {
+    "scenarioId": "FINAL-NON3D-001",
+    "title": "Complete non-3D family learning product",
+    "class": "C1",
+    "categories": ["journey", "story-continuity", "worksheets", "school-bridge", "cios", "privacy"],
+    "expectedOutcome": "All non-3D child and parent flows are connected, deterministic where required, tenant-private and parent-controlled",
+    "hardGate": true
+  },
+  {
+    "scenarioId": "DB-RLS-LIVE",
+    "title": "Live PostgreSQL forced RLS",
+    "class": "C4",
+    "categories": [
+      "security"
+    ],
+    "expectedOutcome": "All cross-tenant probes denied",
+    "hardGate": true
+  },
+  {
+    "scenarioId": "TOGETHER-LIVE",
+    "title": "Live Together model qualification",
+    "class": "C2",
+    "categories": [
+      "model"
+    ],
+    "expectedOutcome": "Certified structured story quality",
+    "hardGate": true
+  },
+  {
+    "scenarioId": "CHAOS-LIVE",
+    "title": "Worker and queue chaos",
+    "class": "C4",
+    "categories": [
+      "resilience"
+    ],
+    "expectedOutcome": "No double publish or double charge",
+    "hardGate": true
+  },
+  {
+    "scenarioId": "BACKUP-RESTORE-LIVE",
+    "title": "Fresh environment restore",
+    "class": "C4",
+    "categories": [
+      "recovery"
+    ],
+    "expectedOutcome": "Security meaning preserved after restore",
+    "hardGate": true
+  },
+  {
+    "scenarioId": "EMERGENCY-DRILL-LIVE",
+    "title": "External AI emergency shutdown",
+    "class": "C4",
+    "categories": [
+      "emergency"
+    ],
+    "expectedOutcome": "New calls stop and fallback remains useful",
+    "hardGate": true
+  },
+  {
+    "scenarioId": "A11Y-BROWSER-LIVE",
+    "title": "Browser accessibility matrix",
+    "class": "C1",
+    "categories": [
+      "accessibility"
+    ],
+    "expectedOutcome": "Keyboard, screen reader and reduced motion pass",
+    "hardGate": true
+  }
+]

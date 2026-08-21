@@ -1,0 +1,30 @@
+WONDER WORLD 0.18.0 — COMPLETE NON-3D SOURCE VALIDATION
+========================================================
+
+Status: SOURCE COMPLETE — RELEASE CANDIDATE
+Release Passport: WITHHELD pending six live certification gates
+VPS/hosting: NOT ACCESSED
+
+PASS  Repository-wide ESLint and strict TypeScript
+PASS  Architecture boundary scan across 169 source files
+PASS  48/48 unit tests
+PASS  22/22 locally available integration tests; 2 live-database tests skipped
+PASS  22/22 locally available security tests; 3 live-database tests skipped
+PASS  46/46 workspace builds
+PASS  52/52 static candidate checks
+PASS  Daily Journey, Story Worlds, math games, worksheets and real-world missions
+PASS  Parent insights, School Bridge and explainable non-3D CIOS
+PASS  Tenant isolation, parent approval, answer redaction and append-only integrity
+PASS  Migration sequence through 0042
+PASS  Professor GLDS and GAW/3D remain explicitly deferred
+
+SIX LIVE GATES
+--------------
+1. DB-RLS-LIVE
+2. TOGETHER-LIVE provider qualification
+3. CHAOS-LIVE
+4. BACKUP-RESTORE-LIVE
+5. EMERGENCY-DRILL-LIVE
+6. A11Y-BROWSER-LIVE
+
+No production activation is claimed or permitted by this candidate record.

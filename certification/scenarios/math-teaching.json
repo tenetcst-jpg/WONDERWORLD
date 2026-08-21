@@ -1,0 +1,23 @@
+{
+  "scenarioId": "WE-CERT-S11-VISUAL-MATH-001",
+  "classification": "C2-child-facing-deterministic",
+  "title": "Visual mathematics lesson remains correct, gated, accessible, and tenant-private",
+  "requirements": [
+    "WE-MATH-TEACH-REQ-001",
+    "WE-MATH-TEACH-REQ-002",
+    "WE-MATH-TEACH-REQ-003",
+    "WE-MATH-TEACH-REQ-004"
+  ],
+  "checks": [
+    "compile identical lesson hash from identical verified problem",
+    "render every Sprint 9 visual-model family",
+    "withhold worked solution at unlock level zero",
+    "unlock hints monotonically from zero through three",
+    "switch representations without changing problem identity",
+    "provide alt summary and reduced-motion path for every scene",
+    "reject cross-tenant lesson reads with forced PostgreSQL RLS",
+    "record teaching events append-only",
+    "operate without external model provider"
+  ],
+  "releasePassportRequired": true
+}

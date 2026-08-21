@@ -1,0 +1,3 @@
+{
+ "compilerOptions":{"target":"ES2023","lib":["ES2023","DOM"],"jsx":"react-jsx","module":"NodeNext","moduleResolution":"NodeNext","strict":true,"noUncheckedIndexedAccess":true,"exactOptionalPropertyTypes":true,"noImplicitOverride":true,"noFallthroughCasesInSwitch":true,"useUnknownInCatchVariables":true,"forceConsistentCasingInFileNames":true,"isolatedModules":true,"resolveJsonModule":true,"esModuleInterop":true,"skipLibCheck":true,"baseUrl":".","paths":{"@wonder/domain-*":["domains/*/src/index.ts"],"@wonder/*":["packages/*/src/index.ts"]}}
+}

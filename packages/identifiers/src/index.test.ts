@@ -1,0 +1,1 @@
+import {describe,it,expect} from 'vitest';import {UlidGenerator} from './index.js';describe('ids',()=>it('creates unique prefixed IDs',()=>{const g=new UlidGenerator();expect(g.next('x')).not.toBe(g.next('x'));}));
